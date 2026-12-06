@@ -1,23 +1,81 @@
 /* =========================
-   1. SECTION NAVIGATION
+   PAGE NAVIGATION
 ========================= */
 
-function goTo(sectionId) {
+const pages = [
+    "home",
+    "letter",
+    "adore",
+    "garden",
+    "candles",
+    "song",
+    "final"
+];
 
-    const section = document.getElementById(sectionId);
+let currentPage = 0;
+let isTransitioning = false;
 
-    if (section) {
-        section.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+function updateNavigation() {
+
+    const backButton = document.getElementById("back-button");
+    const indicator = document.getElementById("page-indicator");
+
+    backButton.style.visibility =
+        currentPage === 0 ? "hidden" : "visible";
+
+    indicator.textContent =
+        (currentPage + 1) + " / " + pages.length;
+
+}
+
+function goTo(pageId) {
+
+    if (isTransitioning) return;
+
+    const nextIndex = pages.indexOf(pageId);
+
+    if (nextIndex === -1 || nextIndex === currentPage) return;
+
+    const current = document.getElementById(pages[currentPage]);
+    const next = document.getElementById(pageId);
+
+    isTransitioning = true;
+
+    current.classList.add("page-exit");
+
+    setTimeout(() => {
+
+        current.classList.remove("active-page", "page-exit");
+
+        next.classList.add("active-page");
+
+        currentPage = nextIndex;
+
+        document.body.dataset.page = pageId;
+
+        updateNavigation();
+
+        window.scrollTo(0, 0);
+
+        isTransitioning = false;
+
+    }, 250);
+
+}
+
+function goBack() {
+
+    if (currentPage > 0) {
+        goTo(pages[currentPage - 1]);
     }
 
 }
 
+updateNavigation();
+
 
 /* =========================
-   2. REVEAL LOVE MESSAGES
+   LOVE CARDS
 ========================= */
 
 function reveal(card) {
@@ -28,7 +86,7 @@ function reveal(card) {
 
 
 /* =========================
-   3. FLOWER GARDEN
+   FLOWER GARDEN
 ========================= */
 
 let flowerCount = 0;
@@ -36,6 +94,8 @@ let flowerCount = 0;
 function plantFlower() {
 
     const garden = document.getElementById("flower-garden");
+
+    const count = document.getElementById("flower-count");
 
     const flowers = [
         "🌷",
@@ -57,16 +117,14 @@ function plantFlower() {
 
     flowerCount++;
 
-    if (flowerCount === 1) {
-        garden.innerHTML = "";
-        garden.appendChild(flower);
-    }
+    count.textContent =
+        "Flowers planted: " + flowerCount;
 
 }
 
 
 /* =========================
-   4. BLOW THE CANDLES
+   BLOW THE CANDLES
 ========================= */
 
 let candlesBlown = false;
@@ -81,7 +139,6 @@ function blowCandles() {
 
     const message = document.getElementById("wish-message");
 
-    // Extinguish all candle flames
     flames.forEach((flame, index) => {
 
         setTimeout(() => {
@@ -92,11 +149,10 @@ function blowCandles() {
 
     });
 
-    // Update button
     button.textContent = "Wish made! 💗";
+
     button.disabled = true;
 
-    // Show birthday wish
     message.classList.remove("hidden");
 
     message.innerHTML =
@@ -105,19 +161,18 @@ function blowCandles() {
 
     candlesBlown = true;
 
-    // Birthday celebration
     birthdayCelebration();
 
 }
 
 
 /* =========================
-   5. BIRTHDAY CELEBRATION
+   CONFETTI CELEBRATION
 ========================= */
 
 function birthdayCelebration() {
 
-    const celebration = [
+    const decorations = [
         "💗",
         "✨",
         "🎀",
@@ -128,13 +183,13 @@ function birthdayCelebration() {
         "🐰"
     ];
 
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 35; i++) {
 
         const particle = document.createElement("span");
 
         particle.textContent =
-            celebration[
-                Math.floor(Math.random() * celebration.length)
+            decorations[
+                Math.floor(Math.random() * decorations.length)
             ];
 
         particle.style.position = "fixed";
@@ -177,7 +232,44 @@ function birthdayCelebration() {
 
 
 /* =========================
-   6. WELCOME MESSAGE
+   FINAL GIFT
 ========================= */
 
-console.log("A little birthday surprise for Anushmita ♡");
+let giftOpened = false;
+
+function openGift() {
+
+    if (giftOpened) return;
+
+    const gift = document.getElementById("gift-box");
+
+    const message = document.getElementById("gift-message");
+
+    const instruction = document.getElementById("gift-instruction");
+
+    giftOpened = true;
+
+    gift.classList.add("opened");
+
+    instruction.textContent = "A little something for you...";
+
+    setTimeout(() => {
+
+        gift.style.display = "none";
+
+        instruction.style.display = "none";
+
+        message.classList.remove("hidden");
+
+        birthdayCelebration();
+
+    }, 600);
+
+}
+
+
+/* =========================
+   INITIAL MESSAGE
+========================= */
+
+console.log("A small birthday universe for Anushieeee ♡");
