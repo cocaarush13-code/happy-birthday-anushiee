@@ -5,42 +5,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>For Anushmita ♡</title>
+    <title>A Small Birthday Universe for Anushieee</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body data-page="home">
 
-    <!-- DECORATIONS -->
-    <div class="floating-decor" id="decor">
-        <span>😋</span>
-        <span>🦋</span>
-        <span>❤</span>
-        <span>🐰</span>
-        <span>💗</span>
-        <span>🌸</span>
-        <span>♡</span>
-    </div>
+    <!-- ================================= -->
+    <!-- PAGE 1: WELCOME                   -->
+    <!-- ================================= -->
 
+    <section class="page home-page active-page" id="home">
 
-    <!-- PAGE 1: WELCOME -->
-    <section class="page welcome active-page" id="home">
+        <div class="floating-decor">🦋 ✨ 🌸 ♡ 🐰</div>
 
-        <div class="welcome-content">
+        <div class="home-content">
 
-            <div class="welcome-rabbit">🐰</div>
-
-            <p class="eyebrow">
-                A little surprise made with love
-            </p>
-
-            <h1>
-                Happy Birthday,
-                <span>Anushmita!</span>
-            </h1>
+            <p class="tiny-note">A little something for someone special</p>
 
             <div class="welcome-cake">🎂</div>
+
+            <h1>
+                Happy Birthday
+                <span>Anushmita!</span>
+            </h1>
 
             <p class="intro">
                 Today, a little corner of the internet
@@ -60,323 +49,339 @@
     </section>
 
 
-    <!-- PAGE 2: LETTER -->
+    <!-- ================================= -->
+    <!-- PAGE 2: BIRTHDAY LETTER           -->
+    <!-- ================================= -->
+
     <section class="page letter-page" id="letter">
 
-        <div class="scene-decoration">💌</div>
+        <div class="floating-decor">💌 🌷 🦋</div>
 
-        <p class="eyebrow">Here's something from the bottom of my heart</p>
+        <div class="letter-content">
 
-        <h2>A letter for you</h2>
+            <p class="tiny-note">A little letter for you</p>
 
-        <div class="envelope">
-            <div class="envelope-icon">💌</div>
+            <h2>To my favourite person ♡</h2>
 
-            <div class="letter-content">
-
-                <p>Dear Anushmita,</p>
+            <div class="letter-card">
 
                 <p>
-                    Happy Birthday to the person who makes
-                    my days alot happier than ever.
+                    Happy Birthday, Anushieee!
                 </p>
 
                 <p>
-                    I hope this new chapter of your life
-                    brings you endless happiness, beautiful
-                    memories and everything your heart wishes for.
+                    I hope today brings you countless reasons
+                    to smile, moments worth remembering,
+                    and all the happiness you deserve.
                 </p>
 
                 <p>
-                    You deserve to feel special, not just today,
-                    but every single day.
+                    I wanted to make something different
+                    for you, something that you could open
+                    and explore whenever you wanted.
                 </p>
 
-                <p class="signature">
-                    With all my love,<br>
-                    All Yours ♡
+                <p>
+                    So here's a tiny universe,
+                    created just for you.
+                </p>
+
+                <p>
+                    With lots of affection,
+                    <br>
+                    Your favourite person ♡
                 </p>
 
             </div>
-        </div>
 
-        <button onclick="goTo('adore')">
-            Turn the page →
-        </button>
+            <button onclick="goTo('adore')">
+                There's more for you →
+            </button>
+
+        </div>
 
     </section>
 
 
-    <!-- PAGE 3: THINGS I ADORE -->
-    <section class="page scrapbook-page" id="adore">
+    <!-- ================================= -->
+    <!-- PAGE 3: THINGS I ADORE            -->
+    <!-- ================================= -->
 
-        <div class="scene-decoration">🌷</div>
+    <section class="page adore-page" id="adore">
 
-        <p class="eyebrow">A collection of little reminders</p>
+        <div class="floating-decor">🎀 💗 ✨</div>
 
-        <h2>Things I adore about you (well I adore everything about you)</h2>
+        <div class="adore-content">
 
-        <p class="subtitle">
-            Tap each little card to discover something.
-        </p>
+            <p class="tiny-note">A little appreciation corner</p>
 
-        <div class="scrapbook-grid">
+            <h2>Things I adore about you</h2>
 
-            <div class="scrap-card pink" onclick="reveal(this)">
-                <span>🌸</span>
-                <h3>Your beautiful smile</h3>
-                <p class="hidden-message">
-                    It makes ordinary days feel special.
-                </p>
+            <div class="scrapbook">
+
+                <div class="scrap-card">
+                    <span>🌷</span>
+                    <h3>Your smile</h3>
+                    <p>One of my favourite things in this world.</p>
+                </div>
+
+                <div class="scrap-card">
+                    <span>🦋</span>
+                    <h3>Your existence</h3>
+                    <p>Simply having you around makes things better.</p>
+                </div>
+
+                <div class="scrap-card">
+                    <span>✨</span>
+                    <h3>Your little ways</h3>
+                    <p>Even the smallest things about you matter.</p>
+                </div>
+
+                <div class="scrap-card">
+                    <span>💌</span>
+                    <h3>Being you</h3>
+                    <p>You don't have to be anything other than yourself.</p>
+                </div>
+
             </div>
 
-            <div class="scrap-card purple" onclick="reveal(this)">
-                <span>🦋</span>
-                <h3>Your cutsy personality</h3>
-                <p class="hidden-message">
-                    There's something wonderfully unique about you.
-                </p>
-            </div>
-
-            <div class="scrap-card blue" onclick="reveal(this)">
-                <span>✨</span>
-                <h3>Your existence</h3>
-                <p class="hidden-message">
-                    You don't have to do anything to be special, you're existence is enough.
-                </p>
-            </div>
-
-            <div class="scrap-card peach" onclick="reveal(this)">
-                <span>💗</span>
-                <h3>Simply you</h3>
-                <p class="hidden-message">
-                    You're the best!
-                </p>
-            </div>
+            <button onclick="goTo('garden')">
+                Visit your little garden →
+            </button>
 
         </div>
-
-        <button onclick="goTo('garden')">
-            Let's visit somewhere magical 🌷
-        </button>
 
     </section>
 
 
-    <!-- PAGE 4: FLOWER GARDEN -->
+    <!-- ================================= -->
+    <!-- PAGE 4: FLOWER GARDEN             -->
+    <!-- ================================= -->
+
     <section class="page garden-page" id="garden">
 
-        <div class="garden-sky">
+        <div class="floating-decor">🌼 🦋 🌸</div>
 
-            <span class="garden-butterfly">🦋</span>
-            <span class="garden-butterfly butterfly-two">🦋</span>
+        <div class="garden-content">
 
-            <div class="garden-sun">☀️</div>
-
-            <p class="eyebrow">A tiny garden just for you</p>
+            <p class="tiny-note">A garden that grows for you</p>
 
             <h2>Your little flower garden</h2>
 
-            <p class="subtitle">
-                Every flower is a little reminder of how special you are.
+            <p>
+                Every flower here is a little birthday wish.
             </p>
 
-        </div>
+            <div id="flower-garden" class="flower-garden">
 
-        <div class="garden-ground">
-
-            <div class="garden-rabbit">🐇</div>
-
-            <div id="flower-garden">
                 <span>🌱</span>
+
             </div>
 
+            <button onclick="plantFlower()">
+                Plant a flower 🌷
+            </button>
+
+            <p class="tiny-note">
+                Keep planting. This garden is yours.
+            </p>
+
+            <button onclick="goTo('candles')">
+                Make a birthday wish →
+            </button>
+
         </div>
-
-        <button onclick="plantFlower()">
-            Plant a flower 🌷
-        </button>
-
-        <p class="garden-count" id="flower-count">
-            Flowers planted: 0
-        </p>
-
-        <button class="secondary-button" onclick="goTo('candles')">
-            Something sweet awaits →
-        </button>
 
     </section>
 
 
-    <!-- PAGE 5: BLOW THE CANDLES -->
-    <section class="page cake-page" id="candles">
+    <!-- ================================= -->
+    <!-- PAGE 5: BIRTHDAY CAKE             -->
+    <!-- ================================= -->
 
-        <div class="cake-stars">✦　✧　✦　✧　✦</div>
+    <section class="page candles-page" id="candles">
 
-        <p class="eyebrow">Your special moment</p>
+        <div class="floating-decor">🎂 🎀 ✨</div>
 
-        <h2>Make a birthday wish!</h2>
+        <div class="candles-content">
 
-        <p class="subtitle">
-            Close your eyes, make a wish,
-            and blow out your candles. ♡
-        </p>
+            <p class="tiny-note">It's your special day!</p>
 
-        <div class="birthday-cake">
+            <h2>Make a birthday wish</h2>
 
-            <div class="candles">
+            <div class="cake-container">
 
-                <div class="candle">
-                    <span class="flame"></span>
+                <div class="candles">
+
+                    <div class="candle">
+                        <div class="flame">🔥</div>
+                        <div class="candle-stick"></div>
+                    </div>
+
+                    <div class="candle">
+                        <div class="flame">🔥</div>
+                        <div class="candle-stick"></div>
+                    </div>
+
+                    <div class="candle">
+                        <div class="flame">🔥</div>
+                        <div class="candle-stick"></div>
+                    </div>
+
+                    <div class="candle">
+                        <div class="flame">🔥</div>
+                        <div class="candle-stick"></div>
+                    </div>
+
+                    <div class="candle">
+                        <div class="flame">🔥</div>
+                        <div class="candle-stick"></div>
+                    </div>
+
                 </div>
 
-                <div class="candle">
-                    <span class="flame"></span>
-                </div>
-
-                <div class="candle">
-                    <span class="flame"></span>
-                </div>
-
-                <div class="candle">
-                    <span class="flame"></span>
-                </div>
-
-                <div class="candle">
-                    <span class="flame"></span>
+                <div class="cake">
+                    <div class="cake-top"></div>
+                    <div class="cake-bottom"></div>
                 </div>
 
             </div>
 
-            <div class="cake-top"></div>
-            <div class="cake-middle"></div>
-            <div class="cake-bottom"></div>
+            <button onclick="blowCandles()">
+                Blow the candles ♡
+            </button>
+
+            <div id="candle-message" class="hidden">
+
+                <h3>Happy Birthday, Anushieee! 💗</h3>
+
+                <p>
+                    May this year bring you beautiful surprises
+                    and countless happy moments.
+                </p>
+
+            </div>
+
+            <button onclick="goTo('song')">
+                One more little surprise →
+            </button>
 
         </div>
-
-        <button id="blow-button" onclick="blowCandles()">
-            Blow the candles! 🌬️
-        </button>
-
-        <h3 id="wish-message" class="hidden">
-            Your wish is on its way to the universe! ✨
-        </h3>
-
-        <button class="secondary-button" onclick="goTo('song')">
-            One more little surprise →
-        </button>
 
     </section>
 
 
-    <!-- PAGE 6: OUR SONG -->
+    <!-- ================================= -->
+    <!-- PAGE 6: MUSIC                    -->
+    <!-- ================================= -->
+
     <section class="page song-page" id="song">
 
-        <div class="moon">🌙</div>
+        <div class="floating-decor">🌙 ⭐ ✨</div>
 
-        <div class="night-stars">
-            ✦　✧　✦　✧　✦
-        </div>
+        <div class="song-content">
 
-        <p class="eyebrow">A song for this moment</p>
+            <p class="tiny-note">A little melody for you</p>
 
-        <h2>Our little melody</h2>
+            <h2>Under the same sky ♡</h2>
 
-        <p class="subtitle">
-            Some songs just feel a little more special.
-            This one's for you.
-        </p>
+            <div class="music-card">
 
-        <div class="song-card">
+                <div class="music-icon">🎵</div>
 
-            <div class="song-art">🎵</div>
+                <h3>A song for you</h3>
 
-            <h3>Darrakhaast</h3>
+                <p>Darrakhaast</p>
 
-            <p>Just for you ♡</p>
+                <audio controls>
+                    <source src="audio/darrakhaast.mp3" type="audio/mpeg">
+                    Your browser does not support audio playback.
+                </audio>
 
-            <audio controls>
-                <source src="audio/darrakhaast.mp3" type="audio/mpeg">
-                Your browser does not support audio.
-            </audio>
+            </div>
 
-            <p class="song-note">
-                A little music, a little magic. ♡
+            <p>
+                Some things are better expressed through music.
             </p>
 
-        </div>
+            <button onclick="goTo('final')">
+                Open your final surprise →
+            </button>
 
-        <button onclick="goTo('final')">
-            The final surprise 🎀
-        </button>
+        </div>
 
     </section>
 
 
-    <!-- PAGE 7: FINAL SURPRISE -->
+    <!-- ================================= -->
+    <!-- PAGE 7: FINAL GIFT                -->
+    <!-- ================================= -->
+
     <section class="page final-page" id="final">
 
-        <div class="final-stars">✧　♡　✧　♡　✧</div>
+        <div class="floating-decor">🎁 💗 🦋 ✨</div>
 
-        <p class="eyebrow">One last thing</p>
+        <div class="final-content">
 
-        <h2>A little gift for you</h2>
+            <p class="tiny-note">One last thing...</p>
 
-        <div class="gift-container">
+            <h2>A little gift for you</h2>
 
-            <div class="gift-box" id="gift-box" onclick="openGift()">
+            <p>
+                There's something waiting for you.
+            </p>
+
+            <div id="gift-box" class="gift-box">
 
                 <div class="gift-lid"></div>
 
-                <div class="gift-body">
-                    🎁
-                </div>
+                <div class="gift-body"></div>
+
+                <div class="gift-ribbon"></div>
+
+                <span class="gift-emoji">🎁</span>
 
             </div>
 
-            <p id="gift-instruction">
-                Tap the gift to open it!
+            <p class="tiny-note">
+                Tap the gift to open it ♡
             </p>
 
             <div id="gift-message" class="hidden">
 
-                <div class="gift-heart">💗</div>
-
-                <h3>Happy Birthday, Anushmita!</h3>
+                <h2>Happy Birthday, Anushieee! 💗</h2>
 
                 <p>
-                    I hope life is always gentle with you.
-                    I hope you find happiness in the smallest
-                    things and never forget how special you are.
+                    I hope you always have reasons to smile,
+                    dreams to chase, and beautiful memories
+                    to make.
                 </p>
 
                 <p>
-                    Here's to many more beautiful memories.
+                    Thank you for being you.
+                    You deserve all the happiness in the world.
                 </p>
 
-                <p class="signature">
-                    With all my love, ♡
-                </p>
+                <h3>With love, always ♡</h3>
 
             </div>
 
         </div>
 
-        <button class="secondary-button" onclick="goTo('home')">
-            Experience it all again ↺
-        </button>
-
-        <p class="tiny-note">
-            Made with love, just for you ♡
-        </p>
-
     </section>
 
 
-    <!-- NAVIGATION -->
+    <!-- ================================= -->
+    <!-- BOTTOM NAVIGATION                 -->
+    <!-- ================================= -->
+
     <div class="page-navigation">
 
-        <button id="back-button" onclick="goBack()">
+        <button
+            id="back-button"
+            onclick="goBack()"
+            style="display:none;"
+        >
             ← Back
         </button>
 
@@ -385,7 +390,12 @@
     </div>
 
 
+    <!-- ================================= -->
+    <!-- JAVASCRIPT                        -->
+    <!-- ================================= -->
+
     <script src="script.js"></script>
 
 </body>
+
 </html>
