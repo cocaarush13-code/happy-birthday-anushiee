@@ -1,4 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+/* ==========================================
+   A SMALL BDAY UNIVERSE FOR ANUSHIEEE
+   Complete stylesheet
+========================================== */
+
+
+/* ==========================================
+   1. GLOBAL SETTINGS
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --pink: #f3a9ce;
+    --light-pink: #ffe5f2;
+    --lavender: #d8c1f4;
+    --blue: #b9d8fa;
+    --purple: #ad83b7;
+    --text: #795b78;
+    --white: #ffffff;
+}
 
 * {
     margin: 0;
@@ -6,154 +26,53 @@
     box-sizing: border-box;
 }
 
-:root {
-    --pink: #f3b3cd;
-    --dark-pink: #c77fa5;
-    --purple: #d8c3f2;
-    --text: #80647c;
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    min-height: 100vh;
-    font-family: 'Quicksand', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     color: var(--text);
+    min-height: 100vh;
     overflow-x: hidden;
-    background: #fff7fb;
+    background: #fff7fc;
+    transition: background 0.6s ease;
 }
 
 button {
+    font-family: inherit;
     border: none;
-    padding: 15px 25px;
-    margin: 12px 5px;
-    border-radius: 50px;
-    background: linear-gradient(120deg, #f3a9c5, #d3b5f1, #b8dafa);
-    color: white;
-    font-family: 'Quicksand', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
     cursor: pointer;
-    box-shadow: 0 8px 22px #d9b6d455;
-    transition: 0.3s;
-}
-
-button:hover {
-    transform: translateY(-4px);
+    -webkit-tap-highlight-color: transparent;
 }
 
 button:active {
-    transform: scale(0.95);
-}
-
-button:disabled {
-    opacity: 0.6;
-}
-
-.secondary-button {
-    background: linear-gradient(120deg, #c9b4ed, #b8dafa);
+    transform: scale(0.96);
 }
 
 h1, h2, h3 {
     font-family: 'Playfair Display', serif;
 }
 
-h2 {
-    font-size: clamp(30px, 7vw, 43px);
-    color: #bd7fa5;
-    margin: 15px 0;
-}
-
-.eyebrow {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    color: #bd83a6;
-    font-weight: 700;
-    margin: 15px 0;
-}
-
-.subtitle, .intro {
-    max-width: 340px;
-    font-size: 14px;
-    line-height: 1.9;
-    margin: 15px auto 25px;
-}
-
-.tiny-note {
-    font-size: 11px;
-    margin-top: 30px;
-    color: #b58ba8;
+p {
+    line-height: 1.8;
 }
 
 
-/* FLOATING DECORATIONS */
-
-.floating-decor {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 20;
-    overflow: hidden;
-}
-
-.floating-decor span {
-    position: absolute;
-    font-size: 23px;
-    opacity: 0.45;
-    animation: float 5s ease-in-out infinite;
-}
-
-.floating-decor span:nth-child(1) {
-    top: 12%;
-    left: 8%;
-}
-
-.floating-decor span:nth-child(2) {
-    top: 25%;
-    right: 8%;
-    animation-delay: 1s;
-}
-
-.floating-decor span:nth-child(3) {
-    top: 55%;
-    left: 5%;
-    animation-delay: 2s;
-}
-
-.floating-decor span:nth-child(4) {
-    bottom: 15%;
-    right: 8%;
-    animation-delay: 1.5s;
-}
-
-.floating-decor span:nth-child(5) {
-    top: 70%;
-    left: 15%;
-}
-
-.floating-decor span:nth-child(6) {
-    top: 40%;
-    right: 5%;
-}
-
-.floating-decor span:nth-child(7) {
-    bottom: 30%;
-    left: 45%;
-}
-
-
-/* PAGE SYSTEM */
+/* ==========================================
+   2. PAGE TRANSITIONS
+========================================== */
 
 .page {
     display: none;
     min-height: 100vh;
     width: 100%;
-    padding: 80px 22px 100px;
-    text-align: center;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    padding: 65px 20px 150px;
     position: relative;
     overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
 .page.active-page {
@@ -162,149 +81,241 @@ h2 {
 }
 
 .page.page-exit {
-    animation: pageExit 0.25s ease forwards;
-    pointer-events: none;
+    animation: pageExit 0.4s ease both;
 }
 
 @keyframes pageEnter {
     from {
         opacity: 0;
-        transform: translateY(22px) scale(0.97);
-        filter: blur(5px);
+        transform: translateY(20px);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
+        transform: translateY(0);
     }
 }
 
 @keyframes pageExit {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
     to {
         opacity: 0;
-        transform: scale(0.95);
+        transform: translateY(-15px);
     }
 }
 
-
-/* WELCOME */
-
-.welcome {
-    background:
-        radial-gradient(circle at 20% 20%, #ffe0ed, transparent 40%),
-        radial-gradient(circle at 80% 80%, #ded4ff, transparent 40%),
-        #fff6fb;
-}
-
-.welcome-content {
-    max-width: 450px;
-}
-
-.welcome h1 {
-    font-size: clamp(40px, 10vw, 60px);
-    line-height: 1.3;
-    color: #c77fa5;
-}
-
-.welcome h1 span {
-    display: block;
-    color: #ad8acb;
-}
-
-.welcome-rabbit {
-    font-size: 65px;
-    animation: float 3s infinite;
-}
-
-.welcome-cake {
-    font-size: 85px;
-    margin: 15px;
-    animation: cakeBounce 3s infinite;
-}
-
-
-/* LETTER */
-
-.letter-page {
-    background:
-        radial-gradient(circle at 10% 10%, #ffe4ed, transparent 40%),
-        #fff7f1;
-}
-
-.scene-decoration {
-    font-size: 55px;
-    margin-bottom: 15px;
-}
-
-.envelope {
+.home-content,
+.letter-content,
+.adore-content,
+.garden-content,
+.candles-content,
+.song-content,
+.final-content {
     width: 100%;
-    max-width: 410px;
-    background: #fffaf7;
-    padding: 25px;
-    border: 2px solid white;
-    border-radius: 25px;
-    box-shadow: 0 12px 35px #b98ba533;
-    animation: envelopeOpen 1s ease;
+    max-width: 650px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
 }
 
-.envelope-icon {
-    font-size: 40px;
-    margin-bottom: 15px;
+
+/* ==========================================
+   3. COMMON DECORATIONS
+========================================== */
+
+.floating-decor {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    font-size: 25px;
+    letter-spacing: 9px;
+    animation: gentleFloat 4s ease-in-out infinite;
+    pointer-events: none;
 }
 
-.letter-content {
-    text-align: left;
-    line-height: 1.9;
-    font-size: 14px;
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
 }
 
-.letter-content p {
-    margin-bottom: 16px;
+.tiny-note {
+    font-size: 13px;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    margin: 15px 0;
 }
 
-.signature {
-    color: #bd7fa5;
+.intro {
+    font-size: 16px;
+    max-width: 420px;
+    margin: 20px auto;
+}
+
+button:not(.page-navigation button) {
+    background: linear-gradient(
+        110deg,
+        #efa4ce,
+        #c1c9fa
+    );
+
+    color: white;
+    padding: 17px 27px;
+    border-radius: 50px;
+    font-size: 16px;
     font-weight: 700;
+    margin: 15px 5px;
+    box-shadow: 0 10px 25px rgba(185, 145, 205, 0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-@keyframes envelopeOpen {
+button:not(.page-navigation button):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 28px rgba(185, 145, 205, 0.3);
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ==========================================
+   4. PAGE 1 - WELCOME
+========================================== */
+
+.home-page {
+    background:
+        radial-gradient(circle at 15% 15%, #ffe0f0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #e3dcff, transparent 35%),
+        #fff7fc;
+}
+
+.home-content {
+    animation: softAppear 1s ease;
+}
+
+@keyframes softAppear {
     from {
         opacity: 0;
-        transform: translateY(30px) rotate(-3deg);
+        transform: scale(0.94);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0) rotate(0);
+        transform: scale(1);
     }
 }
 
-
-/* SCRAPBOOK */
-
-.scrapbook-page {
-    background:
-        radial-gradient(circle at 80% 15%, #e9ddff, transparent 40%),
-        #fff4f8;
+.welcome-cake {
+    font-size: 75px;
+    margin: 25px 0;
+    animation: cakeBounce 3s ease-in-out infinite;
 }
 
-.scrapbook-grid {
-    width: 100%;
-    max-width: 430px;
+@keyframes cakeBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(3deg);
+    }
+}
+
+.home-page h1 {
+    font-size: clamp(38px, 9vw, 65px);
+    line-height: 1.25;
+    color: #a8759c;
+    margin: 15px 0;
+}
+
+.home-page h1 span {
+    display: block;
+    color: #df91bd;
+}
+
+.home-page .intro {
+    color: #977c99;
+}
+
+
+/* ==========================================
+   5. PAGE 2 - LETTER
+========================================== */
+
+.letter-page {
+    background:
+        radial-gradient(circle at 90% 10%, #f9dff0, transparent 35%),
+        linear-gradient(145deg, #fff8fc, #f1e9ff);
+}
+
+.letter-content h2 {
+    font-size: clamp(30px, 7vw, 43px);
+    color: #a879a0;
+    margin: 15px 0 25px;
+}
+
+.letter-card {
+    background: rgba(255, 255, 255, 0.82);
+    padding: 30px 25px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(150, 110, 160, 0.12);
+    text-align: left;
+    border: 1px solid rgba(255,255,255,0.9);
+    margin: 25px auto;
+    max-width: 520px;
+}
+
+.letter-card p {
+    margin: 13px 0;
+    font-size: 15px;
+    color: #816b84;
+}
+
+
+/* ==========================================
+   6. PAGE 3 - SCRAPBOOK
+========================================== */
+
+.adore-page {
+    background:
+        radial-gradient(circle at 10% 90%, #fbdced, transparent 35%),
+        linear-gradient(145deg, #fff8f2, #f5edff);
+}
+
+.adore-content h2 {
+    font-size: clamp(30px, 7vw, 43px);
+    color: #a777a0;
+    margin: 15px 0 25px;
+}
+
+.scrapbook {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin: 25px 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    max-width: 500px;
+    margin: 25px auto;
 }
 
 .scrap-card {
+    background: white;
     min-height: 175px;
-    padding: 20px 12px;
-    border-radius: 8px;
-    box-shadow: 0 8px 20px #b99cb833;
-    cursor: pointer;
-    transition: 0.3s;
+    padding: 22px 13px;
+    border-radius: 18px;
+    box-shadow: 0 9px 22px rgba(160, 120, 170, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.scrap-card:nth-child(odd) {
     transform: rotate(-2deg);
 }
 
@@ -313,508 +324,563 @@ h2 {
 }
 
 .scrap-card:hover {
-    transform: rotate(0) scale(1.04);
+    transform: rotate(0) translateY(-5px);
 }
 
 .scrap-card span {
-    font-size: 38px;
-}
-
-.scrap-card h3 {
-    font-size: 16px;
-    margin: 12px 0;
-    color: #a6759a;
-}
-
-.pink {
-    background: #ffe0eb;
-}
-
-.purple {
-    background: #e9ddff;
-}
-
-.blue {
-    background: #dff0ff;
-}
-
-.peach {
-    background: #ffe8d8;
-}
-
-.hidden-message {
-    display: none;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.scrap-card.active .hidden-message {
-    display: block;
-    animation: fadeIn 0.5s;
-}
-
-
-/* GARDEN */
-
-.garden-page {
-    background: linear-gradient(#dff3ff, #f5edff, #e4f5dc);
-}
-
-.garden-sky {
-    position: relative;
-}
-
-.garden-sun {
-    font-size: 45px;
-    margin: 10px;
-}
-
-.garden-butterfly {
-    position: absolute;
-    top: 20px;
-    left: 5%;
-    font-size: 30px;
-    animation: fly 5s infinite alternate;
-}
-
-.butterfly-two {
-    top: 60px;
-    left: auto;
-    right: 5%;
-    animation-delay: 1s;
-}
-
-.garden-ground {
-    width: 100%;
-    max-width: 420px;
-    min-height: 180px;
-    position: relative;
-    background: #cce7bd;
-    border-radius: 50% 50% 20px 20px;
-    margin: 25px 0;
-    padding: 35px 15px;
-    border: 3px solid #b6dba9;
-}
-
-.garden-rabbit {
-    position: absolute;
-    left: 10px;
-    top: -48px;
-    font-size: 45px;
-    animation: float 3s infinite;
-}
-
-#flower-garden {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    min-height: 100px;
     font-size: 35px;
 }
 
-#flower-garden span {
-    animation: flowerGrow 0.5s ease;
+.scrap-card h3 {
+    font-size: 19px;
+    margin: 10px 0;
+    color: #ad7da6;
 }
 
-.garden-count {
+.scrap-card p {
     font-size: 12px;
-    margin: 8px;
-    color: #718e69;
+    color: #947e96;
 }
 
 
-/* BIRTHDAY CAKE */
+/* ==========================================
+   7. PAGE 4 - FLOWER GARDEN
+========================================== */
 
-.cake-page {
+.garden-page {
     background:
-        radial-gradient(circle at 50% 30%, #fff0c9, transparent 45%),
-        linear-gradient(135deg, #ffe1ed, #e6d9ff);
+        radial-gradient(circle at 50% 100%, #ccebd7, transparent 45%),
+        linear-gradient(160deg, #f4fff7, #f1eaff);
 }
 
-.cake-stars {
-    font-size: 25px;
-    color: #d3a7ca;
-    letter-spacing: 8px;
+.garden-content h2 {
+    font-size: clamp(30px, 7vw, 43px);
+    color: #789d88;
+    margin: 15px 0;
 }
 
-.birthday-cake {
-    width: 250px;
-    margin: 45px auto 30px;
+.garden-content > p {
+    color: #789987;
+}
+
+.flower-garden {
+    min-height: 220px;
+    width: 100%;
+    max-width: 420px;
+    margin: 25px auto;
+    padding: 25px 15px;
+    background: rgba(255,255,255,0.5);
+    border: 2px dashed #b8d9bd;
+    border-radius: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: inset 0 0 20px rgba(140, 190, 150, 0.08);
+}
+
+.flower-garden span {
+    font-size: 35px;
+    animation: flowerGrow 0.5s ease both;
+}
+
+.planted-flower {
+    display: inline-block;
+}
+
+@keyframes flowerGrow {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ==========================================
+   8. PAGE 5 - BIRTHDAY CAKE
+========================================== */
+
+.candles-page {
+    background:
+        radial-gradient(circle at 50% 80%, #ffe0f0, transparent 45%),
+        linear-gradient(145deg, #fff8fc, #fff1f8);
+}
+
+.candles-content h2 {
+    font-size: clamp(30px, 7vw, 43px);
+    color: #ad7b9e;
+    margin: 20px 0;
+}
+
+
+/* CAKE CONTAINER */
+
+.cake-container {
+    width: 100%;
+    max-width: 360px;
+    margin: 35px auto 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding-top: 5px;
+}
+
+
+/* CANDLES */
+
+.candles {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 17px;
+    position: relative;
+    z-index: 3;
+    margin-bottom: -5px;
+}
+
+.candle {
+    width: 20px;
+    height: 105px;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.candles {
-    display: flex;
-    justify-content: center;
-    gap: 18px;
-    height: 65px;
-    align-items: flex-end;
-    position: relative;
-    z-index: 2;
-}
-
-.candle {
-    width: 10px;
-    height: 45px;
-    border-radius: 5px;
-    background: repeating-linear-gradient(
-        45deg,
-        white,
-        white 5px,
-        #eeb1d0 5px,
-        #eeb1d0 10px
-    );
-    position: relative;
-}
-
 .flame {
-    position: absolute;
-    width: 12px;
-    height: 19px;
-    background: radial-gradient(circle, #fff5a6, #ffb347, #ff8b70);
-    border-radius: 50% 50% 45% 45%;
-    top: -23px;
-    left: -1px;
+    font-size: 25px;
+    line-height: 30px;
+    margin-bottom: 3px;
     transform-origin: bottom;
-    animation: flicker 0.6s infinite alternate;
+    animation: flameDance 0.8s ease-in-out infinite alternate;
+    transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-.cake-top {
-    width: 180px;
-    height: 25px;
-    background: #ffe1ee;
-    border-radius: 50%;
-    border: 2px solid white;
-    margin-top: -5px;
+@keyframes flameDance {
+    from {
+        transform: scale(0.95) rotate(-4deg);
+    }
+
+    to {
+        transform: scale(1.08) rotate(4deg);
+    }
 }
 
-.cake-middle {
-    width: 190px;
-    height: 55px;
-    background: linear-gradient(90deg, #f2b2d0, #ffe0ed, #f2b2d0);
-    border-radius: 0 0 15px 15px;
-    margin-top: -5px;
+.candle-stick {
+    width: 17px;
+    height: 72px;
+    border-radius: 5px 5px 3px 3px;
+
+    background: repeating-linear-gradient(
+        135deg,
+        #ffffff 0px,
+        #ffffff 9px,
+        #ed9bc5 9px,
+        #ed9bc5 18px
+    );
+
+    box-shadow: 0 3px 5px rgba(120, 70, 120, 0.12);
+}
+
+
+/* CAKE BODY */
+
+.cake {
+    width: min(320px, 85vw);
+    height: 145px;
+    position: relative;
+    margin: 0 auto;
 }
 
 .cake-bottom {
-    width: 220px;
-    height: 55px;
-    background: linear-gradient(90deg, #c9b4ed, #e7d8ff, #c9b4ed);
-    border-radius: 0 0 18px 18px;
-    margin-top: -2px;
-    box-shadow: 0 12px 20px #be8cbe44;
+    position: absolute;
+    top: 24px;
+    left: 0;
+    width: 100%;
+    height: 115px;
+
+    border-radius: 12px 12px 32px 32px;
+
+    background: linear-gradient(
+        135deg,
+        #f5a9d0,
+        #d7b8f5,
+        #f3b5dc
+    );
+
+    box-shadow:
+        0 12px 25px rgba(170, 110, 170, 0.18),
+        inset 0 -8px 0 rgba(180, 120, 190, 0.12);
 }
 
-#wish-message {
-    max-width: 340px;
-    font-size: 21px;
-    line-height: 1.6;
-    color: #bd7fa5;
-    margin: 20px;
-    font-family: 'Playfair Display', serif;
+.cake-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        120deg,
+        #ffe0f0,
+        #f6b9dc,
+        #e5c9ff
+    );
+
+    z-index: 2;
+
+    box-shadow:
+        inset 0 -5px 0 rgba(210, 140, 190, 0.12),
+        0 3px 8px rgba(180, 120, 180, 0.12);
 }
 
 
-/* SONG */
+/* CANDLE MESSAGE */
+
+#candle-message {
+    background: rgba(255,255,255,0.8);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 420px;
+    animation: softAppear 0.7s ease;
+}
+
+#candle-message h3 {
+    color: #c17da8;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+
+/* ==========================================
+   9. PAGE 6 - MUSIC
+========================================== */
 
 .song-page {
     background:
-        radial-gradient(circle at 50% 30%, #55517f, transparent 50%),
-        linear-gradient(135deg, #24213f, #3b315e, #282746);
-    color: #f5e9ff;
+        radial-gradient(circle at 50% 20%, #55517e, transparent 45%),
+        linear-gradient(160deg, #24213e, #49416d, #78628e);
+    color: white;
 }
 
-.song-page h2 {
-    color: #f7d6f0;
-}
-
-.song-page .eyebrow {
-    color: #d9b8ee;
-}
-
-.song-page .subtitle {
-    color: #e3d4f2;
-}
-
-.moon {
-    font-size: 65px;
-    margin: 15px;
-    filter: drop-shadow(0 0 20px #fff4c8);
-    animation: float 4s infinite;
-}
-
-.night-stars {
-    font-size: 22px;
-    letter-spacing: 9px;
-    color: #ffe7b0;
-    margin: 15px;
-}
-
-.song-card {
-    width: 100%;
-    max-width: 350px;
-    padding: 30px 20px;
-    border-radius: 28px;
-    background: #ffffff16;
-    border: 1px solid #ffffff44;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 12px 35px #00000022;
-}
-
-.song-art {
-    width: 110px;
-    height: 110px;
-    margin: 0 auto 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #f7c3da, #d6c3f5, #c4e4ff);
-    font-size: 45px;
-    animation: rotate 12s linear infinite;
-}
-
-.song-card h3 {
-    font-size: 26px;
-    color: #ffe0ef;
-}
-
-.song-card p {
-    margin: 12px;
-    font-size: 13px;
-}
-
-audio {
-    width: 100%;
+.song-content h2 {
+    font-size: clamp(30px, 7vw, 43px);
+    color: #f5d7f0;
     margin: 20px 0;
 }
 
+.song-content .tiny-note {
+    color: #e6d8f4;
+}
 
-/* FINAL GIFT */
+.song-content > p {
+    color: #e7dff0;
+}
+
+.music-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    padding: 30px 20px;
+    margin: 30px auto;
+    max-width: 420px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.music-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: musicFloat 2s ease-in-out infinite;
+}
+
+@keyframes musicFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.music-card h3 {
+    color: #ffe3f4;
+    font-size: 25px;
+}
+
+.music-card p {
+    color: #e9d9f5;
+    margin: 10px 0 20px;
+}
+
+.music-card audio {
+    width: 100%;
+    max-width: 300px;
+}
+
+
+/* ==========================================
+   10. PAGE 7 - FINAL GIFT
+========================================== */
 
 .final-page {
     background:
-        radial-gradient(circle at 50% 20%, #ffe3ef, transparent 45%),
-        linear-gradient(135deg, #f4e0ff, #ffe9df);
+        radial-gradient(circle at 15% 15%, #ffe2f0, transparent 35%),
+        radial-gradient(circle at 85% 85%, #dcd5ff, transparent 40%),
+        linear-gradient(145deg, #fff8fc, #f5edff);
 }
 
-.final-stars {
-    font-size: 24px;
-    letter-spacing: 8px;
-    color: #c58db3;
-}
-
-.gift-container {
-    width: 100%;
-    max-width: 400px;
-    padding: 25px;
-    background: #ffffff77;
-    border: 2px solid white;
-    border-radius: 28px;
-    box-shadow: 0 12px 35px #b98ba533;
-    margin: 25px 0;
-}
-
-.gift-box {
-    font-size: 100px;
-    cursor: pointer;
-    display: inline-block;
-    animation: giftBounce 2s infinite;
-    transition: 0.5s;
-}
-
-.gift-box.opened {
-    animation: giftOpen 0.7s ease forwards;
-}
-
-.gift-heart {
-    font-size: 65px;
-    animation: heartbeat 1.5s infinite;
-}
-
-#gift-message h3 {
-    font-size: 24px;
-    color: #bd7fa5;
-    margin: 20px 0;
-}
-
-#gift-message p {
-    font-size: 14px;
-    line-height: 1.9;
+.final-content h2 {
+    font-size: clamp(30px, 7vw, 43px);
+    color: #a778a0;
     margin: 15px 0;
 }
 
 
-/* NAVIGATION */
+/* GIFT BOX */
+
+.gift-box {
+    width: 150px;
+    height: 145px;
+    margin: 45px auto 25px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+.gift-box:hover {
+    transform: translateY(-7px);
+}
+
+.gift-body {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 130px;
+    height: 95px;
+    border-radius: 8px 8px 15px 15px;
+    background: linear-gradient(135deg, #f4a4ce, #d1aef4);
+    box-shadow: 0 12px 20px rgba(170, 120, 180, 0.2);
+}
+
+.gift-lid {
+    position: absolute;
+    top: 32px;
+    left: 0;
+    width: 150px;
+    height: 28px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #e990bd, #c1a3ee);
+    z-index: 3;
+    transition: transform 0.7s ease;
+    transform-origin: left bottom;
+}
+
+.gift-ribbon {
+    position: absolute;
+    top: 32px;
+    left: 66px;
+    width: 18px;
+    height: 113px;
+    background: #fff1fa;
+    z-index: 2;
+}
+
+.gift-emoji {
+    position: absolute;
+    top: -15px;
+    left: 55px;
+    font-size: 40px;
+    z-index: 4;
+    transition: transform 0.7s ease;
+}
+
+.gift-box.opened .gift-lid {
+    transform: translateY(-65px) rotate(-20deg);
+}
+
+.gift-box.opened .gift-emoji {
+    transform: translateY(-35px) rotate(15deg);
+}
+
+#gift-message {
+    max-width: 480px;
+    background: rgba(255,255,255,0.8);
+    padding: 25px;
+    border-radius: 25px;
+    margin: 20px auto;
+    box-shadow: 0 12px 30px rgba(160, 120, 170, 0.13);
+    animation: softAppear 0.8s ease;
+}
+
+#gift-message h2 {
+    color: #cf85b4;
+}
+
+#gift-message h3 {
+    color: #ad7da6;
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   11. BOTTOM NAVIGATION
+========================================== */
 
 .page-navigation {
     position: fixed;
-    bottom: 15px;
-    left: 50%;
-    transform: translateX(-50%);
+    z-index: 1000;
+    bottom: 25px;
+    left: 5%;
     width: 90%;
-    max-width: 360px;
-    z-index: 100;
+    min-height: 80px;
+    padding: 12px 20px;
 
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 
-    padding: 5px 12px;
-    border-radius: 50px;
-    background: #ffffffdd;
-    box-shadow: 0 5px 20px #a98ba533;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 60px;
+
+    box-shadow: 0 10px 30px rgba(150, 120, 160, 0.13);
 }
 
 .page-navigation button {
-    padding: 10px 17px;
-    font-size: 12px;
-    margin: 5px;
+    background: linear-gradient(110deg, #efa4ce, #b9d0fa);
+    color: white;
+    padding: 13px 24px;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
 }
 
 #page-indicator {
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 700;
-    color: #bd7fa5;
+    color: #a7799f;
+    letter-spacing: 2px;
 }
 
 
-/* HIDDEN */
-
-.hidden {
-    display: none !important;
-}
-
-
-/* ANIMATIONS */
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
-    }
-}
-
-@keyframes cakeBounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
-    }
-}
-
-@keyframes flicker {
-    from {
-        transform: rotate(-8deg) scale(1);
-    }
-
-    to {
-        transform: rotate(8deg) scale(1.12);
-    }
-}
-
-@keyframes flowerGrow {
-    from {
-        transform: scale(0);
-    }
-
-    to {
-        transform: scale(1);
-    }
-}
-
-@keyframes fly {
-    from {
-        transform: translate(0, 0);
-    }
-
-    to {
-        transform: translate(35px, -20px);
-    }
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes rotate {
-    from {
-        transform: rotate(0);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes heartbeat {
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.15);
-    }
-}
-
-@keyframes giftBounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
-    }
-}
-
-@keyframes giftOpen {
-    to {
-        transform: scale(0.5) rotate(15deg);
-        opacity: 0.2;
-    }
-}
-
-
-/* MOBILE */
+/* ==========================================
+   12. MOBILE RESPONSIVENESS
+========================================== */
 
 @media (max-width: 480px) {
 
     .page {
-        padding: 75px 18px 100px;
+        padding: 65px 18px 145px;
     }
 
-    .scrapbook-grid {
+    .floating-decor {
+        font-size: 21px;
+        letter-spacing: 5px;
+    }
+
+    .home-page h1 {
+        font-size: 42px;
+    }
+
+    .letter-card {
+        padding: 23px 20px;
+    }
+
+    .scrapbook {
         gap: 12px;
     }
 
     .scrap-card {
-        min-height: 160px;
-        padding: 16px 8px;
+        min-height: 165px;
+        padding: 18px 10px;
     }
 
-    .birthday-cake {
-        transform: scale(0.9);
+    .scrap-card h3 {
+        font-size: 17px;
     }
 
-    button {
-        max-width: 95%;
+    .scrap-card p {
+        font-size: 11px;
+    }
+
+    .cake-container {
+        max-width: 330px;
+        margin: 30px auto 20px;
+    }
+
+    .cake {
+        width: 82vw;
+        max-width: 300px;
+    }
+
+    .candles {
+        gap: 14px;
+    }
+
+    .candle {
+        width: 18px;
+    }
+
+    .candle-stick {
+        width: 15px;
+    }
+
+    .page-navigation {
+        bottom: 18px;
+        min-height: 72px;
+        padding: 10px 15px;
+    }
+
+    .page-navigation button {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    #page-indicator {
+        font-size: 14px;
+    }
+
+    .music-card {
+        padding: 25px 15px;
+    }
+
+}
+
+
+/* ==========================================
+   13. SMALL SCREEN SUPPORT
+========================================== */
+
+@media (max-width: 350px) {
+
+    .scrapbook {
+        grid-template-columns: 1fr;
+    }
+
+    .scrap-card {
+        min-height: 130px;
+    }
+
+    .candles {
+        gap: 10px;
+    }
+
+    .page-navigation {
+        width: 94%;
+        left: 3%;
     }
 
 }
