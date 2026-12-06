@@ -884,28 +884,22 @@ button:not(.page-navigation button):hover {
     }
 
 }
-/* YOUTUBE MUSIC PLAYER */
 
-.video-wrapper {
+.spotify-wrapper {
     width: 100%;
     max-width: 480px;
-    aspect-ratio: 16 / 9;
-    margin: 20px auto;
+    margin: 25px auto;
+    border-radius: 12px;
     overflow: hidden;
-    border-radius: 18px;
-    background: #17142b;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
 
-.video-wrapper iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
+.spotify-wrapper iframe {
     display: block;
+    width: 100%;
+    border: none;
 }
 
 .music-caption {
+    margin: 15px 0;
     font-size: 13px;
-    color: #ead9f5;
-    margin-top: 15px;
 }
