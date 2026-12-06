@@ -1,6 +1,6 @@
-/* =========================
-   PAGE NAVIGATION
-========================= */
+// =====================================
+// A SMALL BDAY UNIVERSE FOR ANUSHIEEE
+// =====================================
 
 const pages = [
     "home",
@@ -15,18 +15,10 @@ const pages = [
 let currentPage = 0;
 let isTransitioning = false;
 
-function updateNavigation() {
 
-    const backButton = document.getElementById("back-button");
-    const indicator = document.getElementById("page-indicator");
-
-    backButton.style.visibility =
-        currentPage === 0 ? "hidden" : "visible";
-
-    indicator.textContent =
-        (currentPage + 1) + " / " + pages.length;
-
-}
+// =====================================
+// PAGE NAVIGATION
+// =====================================
 
 function goTo(pageId) {
 
@@ -38,6 +30,11 @@ function goTo(pageId) {
 
     const current = document.getElementById(pages[currentPage]);
     const next = document.getElementById(pageId);
+
+    if (!current || !next) {
+        console.error("Page not found:", pageId);
+        return;
+    }
 
     isTransitioning = true;
 
@@ -53,15 +50,19 @@ function goTo(pageId) {
 
         document.body.dataset.page = pageId;
 
-        updateNavigation();
-
         window.scrollTo(0, 0);
+
+        updateNavigation();
 
         isTransitioning = false;
 
-    }, 250);
-
+    }, 450);
 }
+
+
+// =====================================
+// BACK BUTTON
+// =====================================
 
 function goBack() {
 
@@ -71,23 +72,47 @@ function goBack() {
 
 }
 
-updateNavigation();
 
+// =====================================
+// UPDATE PAGE INDICATOR
+// =====================================
 
-/* =========================
-   LOVE CARDS
-========================= */
+function updateNavigation() {
 
-function reveal(card) {
+    const backButton = document.getElementById("back-button");
+    const pageIndicator = document.getElementById("page-indicator");
 
-    card.classList.toggle("active");
+    if (backButton) {
+        backButton.style.display =
+            currentPage === 0 ? "none" : "block";
+    }
+
+    if (pageIndicator) {
+        pageIndicator.textContent =
+            `${currentPage + 1} / ${pages.length}`;
+    }
 
 }
 
 
-/* =========================
-   FLOWER GARDEN
-========================= */
+// =====================================
+// REVEAL HIDDEN MESSAGE
+// =====================================
+
+function reveal() {
+
+    const message = document.getElementById("wish-message");
+
+    if (message) {
+        message.classList.remove("hidden");
+    }
+
+}
+
+
+// =====================================
+// FLOWER GARDEN
+// =====================================
 
 let flowerCount = 0;
 
@@ -95,17 +120,16 @@ function plantFlower() {
 
     const garden = document.getElementById("flower-garden");
 
-    const count = document.getElementById("flower-count");
+    if (!garden) return;
 
     const flowers = [
         "🌷",
         "🌸",
-        "🌼",
         "🌻",
+        "🌼",
+        "🌹",
         "💐",
-        "🌺",
-        "🪻",
-        "🌹"
+        "🌺"
     ];
 
     const flower = document.createElement("span");
@@ -113,163 +137,161 @@ function plantFlower() {
     flower.textContent =
         flowers[flowerCount % flowers.length];
 
+    flower.className = "planted-flower";
+
     garden.appendChild(flower);
 
     flowerCount++;
 
-    count.textContent =
-        "Flowers planted: " + flowerCount;
-
 }
 
 
-/* =========================
-   BLOW THE CANDLES
-========================= */
-
-let candlesBlown = false;
+// =====================================
+// BLOW THE CANDLES
+// =====================================
 
 function blowCandles() {
 
-    if (candlesBlown) return;
-
     const flames = document.querySelectorAll(".flame");
-
-    const button = document.getElementById("blow-button");
-
-    const message = document.getElementById("wish-message");
 
     flames.forEach((flame, index) => {
 
         setTimeout(() => {
-
-            flame.style.display = "none";
-
+            flame.style.opacity = "0";
+            flame.style.transform = "scale(0)";
         }, index * 150);
 
     });
 
-    button.textContent = "Wish made! 💗";
+    const message = document.getElementById("candle-message");
 
-    button.disabled = true;
-
-    message.classList.remove("hidden");
-
-    message.innerHTML =
-        "Your wish is on its way to the universe! ✨<br>" +
-        "May all your little dreams come true. ♡";
-
-    candlesBlown = true;
+    if (message) {
+        setTimeout(() => {
+            message.classList.remove("hidden");
+        }, 800);
+    }
 
     birthdayCelebration();
 
 }
 
 
-/* =========================
-   CONFETTI CELEBRATION
-========================= */
+// =====================================
+// BIRTHDAY CONFETTI
+// =====================================
 
 function birthdayCelebration() {
 
-    const decorations = [
+    const emojis = [
+        "🎉",
         "💗",
         "✨",
         "🎀",
         "🌸",
-        "🦋",
-        "💕",
-        "🌷",
-        "🐰"
+        "💕"
     ];
 
     for (let i = 0; i < 35; i++) {
 
-        const particle = document.createElement("span");
+        const confetti = document.createElement("span");
 
-        particle.textContent =
-            decorations[
-                Math.floor(Math.random() * decorations.length)
-            ];
+        confetti.textContent =
+            emojis[Math.floor(Math.random() * emojis.length)];
 
-        particle.style.position = "fixed";
+        confetti.style.position = "fixed";
 
-        particle.style.left =
+        confetti.style.left =
             Math.random() * 100 + "vw";
 
-        particle.style.top = "-40px";
+        confetti.style.top = "-30px";
 
-        particle.style.fontSize =
-            (18 + Math.random() * 18) + "px";
+        confetti.style.fontSize =
+            (Math.random() * 15 + 15) + "px";
 
-        particle.style.pointerEvents = "none";
+        confetti.style.zIndex = "9999";
 
-        particle.style.zIndex = "9999";
+        confetti.style.pointerEvents = "none";
 
-        particle.style.transition =
-            "transform 3s ease-in, opacity 3s ease-in";
+        document.body.appendChild(confetti);
 
-        document.body.appendChild(particle);
+        const duration = Math.random() * 2500 + 2000;
+
+        confetti.animate(
+            [
+                {
+                    transform: "translateY(0) rotate(0deg)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        `translateY(110vh) rotate(${Math.random() * 720}deg)`,
+                    opacity: 0
+                }
+            ],
+            {
+                duration: duration,
+                easing: "ease-in"
+            }
+        );
 
         setTimeout(() => {
-
-            particle.style.transform =
-                "translateY(110vh) rotate(360deg)";
-
-            particle.style.opacity = "0";
-
-        }, 100);
-
-        setTimeout(() => {
-
-            particle.remove();
-
-        }, 3300);
+            confetti.remove();
+        }, duration);
 
     }
 
 }
 
 
-/* =========================
-   FINAL GIFT
-========================= */
-
-let giftOpened = false;
+// =====================================
+// OPEN THE FINAL GIFT
+// =====================================
 
 function openGift() {
 
-    if (giftOpened) return;
+    const giftBox = document.getElementById("gift-box");
+    const giftMessage = document.getElementById("gift-message");
 
-    const gift = document.getElementById("gift-box");
+    if (giftBox) {
+        giftBox.classList.add("opened");
+    }
 
-    const message = document.getElementById("gift-message");
+    if (giftMessage) {
+        giftMessage.classList.remove("hidden");
+    }
 
-    const instruction = document.getElementById("gift-instruction");
-
-    giftOpened = true;
-
-    gift.classList.add("opened");
-
-    instruction.textContent = "A little something for you...";
-
-    setTimeout(() => {
-
-        gift.style.display = "none";
-
-        instruction.style.display = "none";
-
-        message.classList.remove("hidden");
-
-        birthdayCelebration();
-
-    }, 600);
+    birthdayCelebration();
 
 }
 
 
-/* =========================
-   INITIAL MESSAGE
-========================= */
+// =====================================
+// INITIAL SETUP
+// =====================================
 
-console.log("A small birthday universe for Anushieeee ♡");
+function initializeWebsite() {
+
+    updateNavigation();
+
+    const giftBox = document.getElementById("gift-box");
+
+    if (giftBox) {
+        giftBox.addEventListener("click", openGift);
+    }
+
+    console.log("A small bday universe for Anushieee");
+
+}
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeWebsite
+    );
+
+} else {
+
+    initializeWebsite();
+
+}
